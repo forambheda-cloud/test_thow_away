@@ -687,7 +687,16 @@ input[type="range"].ey-range::-moz-range-thumb {
   --on: rgba(255,255,255,.94); --on-2: rgba(255,255,255,.6); --on-3: rgba(255,255,255,.4);
   --font: "Space Grotesk", "Segoe UI", Arial, Helvetica, sans-serif;
   --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  /* dark-surface chart tokens */
+  --c-fg: rgba(255,255,255,.9); --c-muted: rgba(255,255,255,.5);
+  --c-grid: rgba(255,255,255,.1); --c-track: rgba(255,255,255,.08);
+  --c-axis: rgba(255,255,255,.5); --c-value: rgba(255,255,255,.92);
 }
+/* chart marks read light on dark */
+.grid-line { stroke: var(--c-grid); }
+.grid-line.strong { stroke: rgba(255,255,255,.2); }
+.tick-text, .axis-label { fill: var(--c-axis); }
+.value-text { fill: var(--c-value); }
 body { background: var(--bg); color: var(--on); }
 ::selection { background: var(--ey-yellow); color: #14141c; }
 
@@ -736,11 +745,40 @@ body { background: var(--bg); color: var(--on); }
 .stat .stat-sub { color: var(--on-3); }
 #uProfileLead { color: var(--on-2); } #uProfileLead .text-muted { color: var(--on-3); }
 
-/* Charts live in bright white "spotlight" panels */
-.panel { background: #fff; color: var(--text-primary); border: none; border-radius: 12px; box-shadow: 0 28px 72px rgba(0,0,0,.5); }
-.panel .panel-title { color: var(--ink); }
-.panel .panel-note, .panel .text-muted, .panel .table-toggle { color: var(--grey-med); }
-.panel .legend .item { color: var(--text-secondary); }
+/* Charts live in dark panels, in-theme */
+.panel { background: var(--panel-dark); color: var(--on); border: 1px solid var(--hair); border-radius: 12px; box-shadow: none; }
+.panel .panel-title { color: #fff; }
+.panel .panel-note, .panel .text-muted, .panel .table-toggle { color: var(--on-3); }
+.panel .legend .item { color: var(--on-2); }
+.chart-svg { color: var(--on); }
+
+/* Compass — dark surfaces for the interactive pieces */
+.gauge-score { color: #fff; }
+.gauge-delta { color: var(--on-2); }
+.dim-row { border-bottom-color: var(--hair); }
+.dim-row .dim-name { color: #fff; }
+.dim-row .dim-vals .cur { color: var(--on-3); }
+.dim-row .dim-vals .arrow { color: var(--on-3); }
+.dim-row .dim-vals .tgt { color: #fff; }
+.dim-row .dim-value-at-stake { color: var(--on-2); }
+.dim-row .dim-value-at-stake b { color: #fff; }
+input[type="range"].ey-range { background: rgba(255,255,255,.14); }
+input[type="range"].ey-range::-webkit-slider-thumb { background: #fff; }
+input[type="range"].ey-range::-moz-range-thumb { background: #fff; }
+.slider-track .mk-label { color: var(--on-3); }
+.dim-detail { background: rgba(255,255,255,.03); border-top-color: var(--ey-yellow); }
+.dim-detail .metric-row { border-bottom-color: var(--hair); }
+.dim-detail .metric-row .mname { color: var(--on-2); }
+.dim-detail .metric-row .mval { color: var(--on); }
+.dim-detail .metric-row .mval.tgt { color: #fff !important; }
+.dim-detail .metric-row .mhead { color: var(--on-3); }
+.chip { background: rgba(255,255,255,.06); border-color: var(--hair); color: var(--on-2); }
+.gov-table th, .gov-table td { border-bottom-color: var(--hair); }
+.gov-table th { color: var(--on-3); }
+.gov-table .cad { background: rgba(255,255,255,.08); color: var(--on); }
+.data-table th, .data-table td { border-bottom-color: var(--hair); }
+.data-table th { color: var(--on-2); }
+.legend .swatch.dash { background: repeating-linear-gradient(90deg, var(--c-muted) 0 5px, transparent 5px 9px); }
 
 /* Value-leak ledger on dark */
 .ledger { border-top-color: var(--hair-2); }

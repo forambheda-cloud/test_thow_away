@@ -72,9 +72,9 @@ assets/js/app.js      # rendering + the interactive Compass logic
 
 **Art direction:** a cinematic dark theme — deep charcoal with EY-yellow accents
 and spectrum light, an editorial serif (**Fraunces**) for display headlines and a
-grotesk (**Space Grotesk**) for numerals and UI, with the data charts presented as
-bright white "spotlight" panels floating on the dark. Fonts are base64-embedded so
-it works fully offline. The chart palette stays validated for those white surfaces.
+grotesk (**Space Grotesk**) for numerals and UI. Charts render directly on dark
+panels (light strokes and grids, in-theme). Fonts are base64-embedded so it works
+fully offline. Copy is kept short and plain — business-forward, not marketing.
 
 ## Editing the data (use your real client data)
 

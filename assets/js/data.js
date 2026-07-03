@@ -11,7 +11,7 @@ window.EY_DATA = {
   /* ---- Meta ------------------------------------------------------------- */
   meta: {
     engagement: "Organisation Diagnostic & Transformation",
-    subtitle: "A proposal to reset structure, cost and productivity for the next phase of growth",
+    subtitle: "Lowering manpower cost and simplifying the organisation",
     client: "Meridian Industrials Ltd.",
     clientShort: "Meridian",
     preparedBy: "EY Business Consulting — People & Organisation / Operations",
@@ -120,7 +120,7 @@ Board wants to protect margin and still scale into new export markets without th
 
   /* ---- Section 2 : Why EY ---------------------------------------------- */
   whyEy: {
-    lead: "A proven partner for industrial organisation and cost transformation — combining sector depth, a proprietary diagnostic, and delivery certainty.",
+    lead: "We help industrial companies cut cost and simplify how they are organised.",
     stats: [
       { label: "Org & cost transformation engagements delivered globally", value: 1200, suffix: "+" },
       { label: "Companies in our organisation benchmarking database", value: 3500, suffix: "+" },
@@ -128,10 +128,10 @@ Board wants to protect margin and still scale into new export markets without th
       { label: "Dedicated industrials & auto-component specialists", value: 45, suffix: "" }
     ],
     differentiators: [
-      { title: "Proprietary Org Diagnostic Compass", text: "A live, data-driven diagnostic (Section 3) that benchmarks structure, cost and productivity and quantifies value at stake in weeks, not months." },
-      { title: "Sector depth in industrials", text: "Deep experience across auto components, pumps and precision engineering — we speak your operating language from day one." },
-      { title: "Benchmarking that is defensible", text: "3,500+ company database lets us anchor every recommendation to credible peer evidence, not opinion." },
-      { title: "Delivery certainty", text: "A dedicated PMO, capability transfer and value-tracking discipline so savings are banked, not just designed." }
+      { title: "A live diagnostic tool", text: "Benchmarks your structure, cost and productivity and sizes the opportunity in weeks." },
+      { title: "Industrials experience", text: "Deep work in auto components, pumps and precision engineering." },
+      { title: "Solid benchmarks", text: "Every recommendation is backed by our 3,500-company database, not opinion." },
+      { title: "We track the savings", text: "A dedicated PMO tracks the numbers so the savings actually land." }
     ],
     // Anonymised case studies with quantified impact
     cases: [
@@ -203,7 +203,7 @@ Board wants to protect margin and still scale into new export markets without th
       {
         key: "structure", short: "Structure & Design", label: "Organisation Structure & Design",
         current: 42, benchmark: 61, target: 78, value: 64, color: "var(--cat-1)",
-        summary: "Deep hierarchy and narrow spans are inflating supervisory cost and slowing decisions.",
+        summary: "Too many layers and narrow spans slow decisions and add cost.",
         metrics: [
           { name: "Layers, CEO → shop floor", cur: "9", bench: "6–7", tgt: "6" },
           { name: "Average span of control", cur: "4.8", bench: "6.5", tgt: "7.0" },
@@ -213,7 +213,7 @@ Board wants to protect margin and still scale into new export markets without th
       {
         key: "cost", short: "Cost & Productivity", label: "Cost & Productivity",
         current: 38, benchmark: 60, target: 80, value: 120, color: "var(--cat-2)",
-        summary: "Manpower cost is 250 bps above peers and revenue per employee trails the sector.",
+        summary: "Manpower cost is 250 bps above peers; output per person trails the sector.",
         metrics: [
           { name: "Manpower cost (% of revenue)", cur: "14.0%", bench: "11.5%", tgt: "11.5%" },
           { name: "Revenue per employee", cur: "₹33.9 L", bench: "₹41.0 L", tgt: "₹40.0 L" },
@@ -223,7 +223,7 @@ Board wants to protect margin and still scale into new export markets without th
       {
         key: "talent", short: "Talent & Capability", label: "Talent & Capability",
         current: 46, benchmark: 58, target: 75, value: 38, color: "var(--cat-3)",
-        summary: "Engineering attrition and thin succession coverage are a delivery and continuity risk.",
+        summary: "High engineering attrition and thin succession cover put delivery at risk.",
         metrics: [
           { name: "White-collar attrition", cur: "24%", bench: "15%", tgt: "14%" },
           { name: "Engineering role fill time", cur: "96 days", bench: "55 days", tgt: "50 days" },
@@ -233,7 +233,7 @@ Board wants to protect margin and still scale into new export markets without th
       {
         key: "operating", short: "Operating Model", label: "Operating Model & Shared Services",
         current: 35, benchmark: 62, target: 82, value: 47, color: "var(--cat-4)",
-        summary: "Fragmented back-offices and incomplete integration create rework and cost duplication.",
+        summary: "Separate back-offices and an unfinished merger create duplicate cost.",
         metrics: [
           { name: "Processes in shared services", cur: "22%", bench: "55%", tgt: "60%" },
           { name: "Separate finance back-offices", cur: "3", bench: "1", tgt: "1" },
@@ -243,7 +243,7 @@ Board wants to protect margin and still scale into new export markets without th
       {
         key: "digital", short: "Digital & I4.0", label: "Digital & Industry 4.0 Maturity",
         current: 31, benchmark: 54, target: 72, value: 52, color: "var(--cat-5)",
-        summary: "Low shop-floor automation and a fragmented digital core are capping productivity gains.",
+        summary: "Low automation and multiple systems cap productivity.",
         metrics: [
           { name: "Shop-floor automation index", cur: "2.1 / 5", bench: "3.4 / 5", tgt: "4.0 / 5" },
           { name: "Core ERP instances", cur: "3", bench: "1", tgt: "1" },
@@ -253,7 +253,7 @@ Board wants to protect margin and still scale into new export markets without th
       {
         key: "governance", short: "Leadership & Governance", label: "Leadership & Governance",
         current: 51, benchmark: 63, target: 78, value: 19, color: "var(--cat-1)",
-        summary: "Unclear decision rights and heavy forums are diluting accountability and speed.",
+        summary: "Unclear decision rights and heavy meetings slow things down.",
         metrics: [
           { name: "Decision cycle time (index)", cur: "Slow", bench: "Moderate", tgt: "Fast" },
           { name: "Decision-rights clarity (RACI)", cur: "42%", bench: "70%", tgt: "80%" },
@@ -274,12 +274,12 @@ Board wants to protect margin and still scale into new export markets without th
 
   /* ---- Section 4 : Approach & Methodology ------------------------------ */
   approach: {
-    lead: "A four-phase approach that moves from evidence to design to banked value — with the Compass as a living instrument throughout.",
+    lead: "Four phases over about 20 weeks. We use the Compass throughout.",
     principles: [
-      { title: "Evidence-led", text: "Every recommendation anchored to diagnostic data and peer benchmarks." },
-      { title: "Co-created", text: "Designed with your leaders so the target operating model sticks." },
-      { title: "Value-assured", text: "A live value tracker from week one — we manage to banked savings." },
-      { title: "Capability-building", text: "We transfer the Compass and methods so the gains outlast us." }
+      { title: "Fact-based", text: "Every recommendation is backed by data and benchmarks." },
+      { title: "Built with you", text: "Designed with your team so it sticks." },
+      { title: "Tracked", text: "We track the savings from week one." },
+      { title: "You keep it", text: "You keep the Compass and the methods." }
     ],
     phases: [
       {

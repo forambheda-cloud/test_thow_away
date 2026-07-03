@@ -75,22 +75,22 @@
       </div>`).join('');
 
     // geography bars
-    C.hbars($('#uGeo'), { data: U.geography.map(g=>({label:g.label,value:g.value})), max:100, color:'var(--ink)', suffix:'%', labelW:120 });
+    C.hbars($('#uGeo'), { data: U.geography.map(g=>({label:g.label,value:g.value})), max:100, color:'var(--ey-blue)', suffix:'%', labelW:120 });
 
     // manpower line
     C.line($('#uManpowerLine'), {
       labels: U.manpowerTrend.years,
       series: [
-        { name:'Meridian', data:U.manpowerTrend.company, color:'var(--ink)', emphasizeLast:true },
-        { name:'Peer median', data:U.manpowerTrend.benchmark, color:'var(--grey-med)', dash:true }
+        { name:'Meridian', data:U.manpowerTrend.company, color:'var(--c-fg)', emphasizeLast:true },
+        { name:'Peer median', data:U.manpowerTrend.benchmark, color:'var(--c-muted)', dash:true }
       ]
     });
     $('#uManpowerLegend').innerHTML =
-      `<span class="item"><span class="swatch" style="background:${cv('var(--ink)')}"></span>Meridian</span>
+      `<span class="item"><span class="swatch" style="background:${cv('var(--c-fg)')}"></span>Meridian</span>
        <span class="item"><span class="swatch dash"></span>Peer median</span>`;
 
     // headcount
-    C.hbars($('#uHeadcount'), { data: U.headcount, color:'var(--ink-2)', labelW:150 });
+    C.hbars($('#uHeadcount'), { data: U.headcount, color:'var(--c-fg)', labelW:150 });
 
     // industry challenges — de-boxed, hairline-topped editorial rows
     $('#uIndustryCards').innerHTML = U.industryChallenges.map((c,i)=>`
@@ -251,7 +251,7 @@
     }).join('');
     $('#whyRecognition').innerHTML = `<div class="eyebrow" style="margin-bottom:14px">Recognition &amp; reach</div>` +
       W.recognition.map(r=>`<div style="display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--border)">
-        <span style="color:var(--ink);flex:none">${icon('check',18)}</span><span>${r}</span></div>`).join('');
+        <span style="color:var(--ey-yellow);flex:none">${icon('check',18)}</span><span>${r}</span></div>`).join('');
   }
 
   /* ==================================================================== */
@@ -282,7 +282,7 @@
     });
     // legend for radar
     $('#compassLegend').innerHTML =
-      `<span class="item"><span class="swatch" style="background:${cv('var(--ink)')}"></span>Current</span>
+      `<span class="item"><span class="swatch" style="background:${cv('var(--c-fg)')}"></span>Current</span>
        <span class="item legend-bench"><span class="swatch dash"></span>Peer median</span>
        <span class="item"><span class="swatch" style="background:${cv('var(--ey-yellow)')}"></span>Target (drag to change)</span>`;
     // radar data table (accessible fallback)
@@ -359,7 +359,7 @@
   function redrawGauge() {
     const idx = targetIndex(), b = bandFor(idx);
     C.gauge($('#compassGauge'), { value: idx, benchmark: state.showBench?benchIndex:null, bands: CO.bands, color: cv(b.color) });
-    $('#gaugeScore').innerHTML = `<b>${idx}</b><span style="font-size:1.2rem;color:var(--grey-med)">/100</span>`;
+    $('#gaugeScore').innerHTML = `<b>${idx}</b><span style="font-size:1.2rem;color:var(--on-3)">/100</span>`;
     const bandEl = $('#gaugeBand'); bandEl.textContent = b.label; bandEl.style.background = cv(b.color)+'22'; bandEl.style.color = cv(b.color);
     const delta = idx - currentIndex;
     $('#gaugeDelta').innerHTML = delta===0 ? `Current baseline · <b>${currentIndex}</b>` : `<b style="color:${cv('var(--ey-green)')}">▲ ${delta}</b> vs current baseline (${currentIndex})`;
@@ -386,7 +386,7 @@
     }
     $('#compassVas').innerHTML = `<div class="spectrum"></div>
       <div class="vas-num">₹<b id="vasNum">${animate?0:total}</b> Cr</div>
-      <div class="vas-cap"><b>Total value at stake</b> at the ambition you've set — across structure, cost, talent, operating model and digital.</div>
+      <div class="vas-cap"><b>Total value at stake</b> at the target you've set.</div>
       <div style="margin-left:auto;text-align:right"><div style="font-size:.72rem;color:rgba(255,255,255,.55);letter-spacing:.1em;text-transform:uppercase">Health index</div><div style="font-size:1.6rem;font-weight:600">${currentIndex} → <span id="vasIdx" style="color:var(--ey-yellow)">${targetIndex()}</span></div></div>`;
     if (animate) C.countUp($('#vasNum'), total, { dur: 900 });
   }
@@ -405,8 +405,8 @@
           <span class="chip" style="margin-left:auto">Value at stake ₹${d.value} Cr</span>
         </div>
         <p class="text-sec" style="margin:6px 0 14px">${d.summary}</p>
-        <div class="metric-row"><span class="mname" style="font-weight:600;color:var(--ink)">Underlying metric</span><span class="mhead">Current</span><span class="mhead">Peer</span><span class="mhead">Target</span></div>
-        ${d.metrics.map(m=>`<div class="metric-row"><span class="mname">${m.name}</span><span class="mval">${m.cur}</span><span class="mval" style="color:var(--grey-med)">${m.bench}</span><span class="mval tgt" style="color:${cv('var(--ink)')}">${m.tgt}</span></div>`).join('')}
+        <div class="metric-row"><span class="mname" style="font-weight:600;color:#fff">Underlying metric</span><span class="mhead">Current</span><span class="mhead">Peer</span><span class="mhead">Target</span></div>
+        ${d.metrics.map(m=>`<div class="metric-row"><span class="mname">${m.name}</span><span class="mval">${m.cur}</span><span class="mval" style="color:var(--on-3)">${m.bench}</span><span class="mval tgt">${m.tgt}</span></div>`).join('')}
       </div>`;
     if (doScroll) $('#compassDetail').scrollIntoView({ behavior:'smooth', block:'nearest' });
   }
@@ -426,7 +426,7 @@
     const A = D.approach;
     $('#apLead').textContent = A.lead;
     $('#apPrinciples').innerHTML = A.principles.map((p,i)=>`
-      <div class="card hoverable"><div class="card-icon" style="background:var(--ink);color:#fff">${icon('check',20)}</div>
+      <div class="card hoverable"><div class="card-icon" style="color:var(--ey-yellow)">${icon('check',20)}</div>
       <h3>${p.title}</h3><p>${p.text}</p></div>`).join('');
     $('#apPhases').innerHTML = A.phases.map(p=>`
       <div class="phase" style="--bar:${cv(p.color)}">

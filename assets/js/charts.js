@@ -87,10 +87,10 @@
 
     // benchmark (structure grey, dashed, drawn first/behind)
     if (cfg.showBench) {
-      svg.appendChild(poly(cfg.benchmark, { fill: "none", stroke: cssVar("var(--grey-med)"), "stroke-width": 2, "stroke-dasharray": "5 5" }));
+      svg.appendChild(poly(cfg.benchmark, { fill: "none", stroke: cssVar("var(--c-muted)"), "stroke-width": 2, "stroke-dasharray": "5 5" }));
     }
     // current (ink fill)
-    svg.appendChild(poly(cfg.current, { fill: cssVar("var(--ink)"), "fill-opacity": .12, stroke: cssVar("var(--ink)"), "stroke-width": 2 }));
+    svg.appendChild(poly(cfg.current, { fill: cssVar("var(--c-fg)"), "fill-opacity": .12, stroke: cssVar("var(--c-fg)"), "stroke-width": 2 }));
     // target (yellow — the emphasis)
     svg.appendChild(poly(cfg.target, { fill: cssVar("var(--ey-yellow)"), "fill-opacity": .16, stroke: cssVar("var(--ey-yellow)"), "stroke-width": 2.5 }));
 
@@ -99,15 +99,15 @@
       const ang = i * 360 / n;
       const pc = polar(cx, cy, R * cfg.current[i] / 100, ang);
       const ptg = polar(cx, cy, R * cfg.target[i] / 100, ang);
-      svg.appendChild(el("circle", { cx: pc.x, cy: pc.y, r: 3.5, fill: cssVar("var(--ink)") }));
-      svg.appendChild(el("circle", { cx: ptg.x, cy: ptg.y, r: 4, fill: cssVar("var(--ey-yellow)"), stroke: cssVar("var(--ink)"), "stroke-width": 1 }));
+      svg.appendChild(el("circle", { cx: pc.x, cy: pc.y, r: 3.5, fill: cssVar("var(--c-fg)") }));
+      svg.appendChild(el("circle", { cx: ptg.x, cy: ptg.y, r: 4, fill: cssVar("var(--ey-yellow)"), stroke: cssVar("var(--c-fg)"), "stroke-width": 1 }));
       // large invisible hit target along the spoke
       const hit = polar(cx, cy, R, ang);
       const c = el("circle", { cx: hit.x, cy: hit.y, r: 22, fill: "transparent", style: "cursor:pointer" });
       c.addEventListener("mousemove", (e) => {
         ttShow(`<div class="tt-title">${d.label}</div>
-          <div class="tt-row"><span class="sw" style="background:${cssVar('var(--ink)')}"></span>Current<b>${cfg.current[i]}</b></div>
-          ${cfg.showBench ? `<div class="tt-row"><span class="sw" style="background:${cssVar('var(--grey-med)')}"></span>Peer median<b>${cfg.benchmark[i]}</b></div>` : ``}
+          <div class="tt-row"><span class="sw" style="background:${cssVar('var(--c-fg)')}"></span>Current<b>${cfg.current[i]}</b></div>
+          ${cfg.showBench ? `<div class="tt-row"><span class="sw" style="background:${cssVar('var(--c-muted)')}"></span>Peer median<b>${cfg.benchmark[i]}</b></div>` : ``}
           <div class="tt-row"><span class="sw" style="background:${cssVar('var(--ey-yellow)')}"></span>Target<b>${cfg.target[i]}</b></div>`, e.clientX, e.clientY);
       });
       c.addEventListener("mouseleave", ttHide);
@@ -133,7 +133,7 @@
     const w = 300, h = 240, cx = w / 2, cy = 128, r = 100;
     const svg = svgRoot(w, h);
     // track
-    svg.appendChild(el("path", { d: arcPath(cx, cy, r, G_START, G_END), fill: "none", stroke: cssVar("var(--grey-pale)"), "stroke-width": 16, "stroke-linecap": "round" }));
+    svg.appendChild(el("path", { d: arcPath(cx, cy, r, G_START, G_END), fill: "none", stroke: cssVar("var(--c-track)"), "stroke-width": 16, "stroke-linecap": "round" }));
     // band ticks
     (cfg.bands || []).forEach(b => {
       if (b.min === 0) return;
@@ -148,7 +148,7 @@
     if (cfg.benchmark != null) {
       const pb = polar(cx, cy, r + 15, gAngle(cfg.benchmark));
       const pb2 = polar(cx, cy, r - 15, gAngle(cfg.benchmark));
-      svg.appendChild(el("line", { x1: pb.x, y1: pb.y, x2: pb2.x, y2: pb2.y, stroke: cssVar("var(--ink)"), "stroke-width": 2, "stroke-dasharray": "3 3" }));
+      svg.appendChild(el("line", { x1: pb.x, y1: pb.y, x2: pb2.x, y2: pb2.y, stroke: cssVar("var(--c-fg)"), "stroke-width": 2, "stroke-dasharray": "3 3" }));
       const lb = polar(cx, cy, r + 26, gAngle(cfg.benchmark));
       svg.appendChild(el("text", { x: lb.x, y: lb.y, class: "tick-text", "text-anchor": "middle", "dominant-baseline": "middle", "font-size": "9" }, document.createTextNode("peer " + cfg.benchmark)));
     }
@@ -185,7 +185,7 @@
       svg.appendChild(el("path", { d, fill: "none", stroke: cssVar(s.color), "stroke-width": s.dash ? 2 : 2.5, "stroke-dasharray": s.dash ? "6 5" : "", "stroke-linecap": "round", "stroke-linejoin": "round" }));
       s.data.forEach((v, i) => {
         const last = i === s.data.length - 1 && s.emphasizeLast;
-        svg.appendChild(el("circle", { cx: xs[i], cy: yFor(v), r: last ? 6 : 3.5, fill: last ? cssVar("var(--ey-yellow)") : cssVar(s.color), stroke: last ? cssVar("var(--ink)") : "none", "stroke-width": last ? 1.5 : 0 }));
+        svg.appendChild(el("circle", { cx: xs[i], cy: yFor(v), r: last ? 6 : 3.5, fill: last ? cssVar("var(--ey-yellow)") : cssVar(s.color), stroke: last ? cssVar("var(--c-fg)") : "none", "stroke-width": last ? 1.5 : 0 }));
       });
       if (s.emphasizeLast) {
         const i = s.data.length - 1;
@@ -224,7 +224,7 @@
       path.addEventListener("mouseleave", ttHide);
       svg.appendChild(path);
     });
-    svg.appendChild(el("text", { x: cx, y: cy - 4, "text-anchor": "middle", class: "value-text", "font-size": "13", fill: cssVar("var(--grey-med)") }, document.createTextNode("Revenue mix")));
+    svg.appendChild(el("text", { x: cx, y: cy - 4, "text-anchor": "middle", class: "value-text", "font-size": "13", fill: cssVar("var(--c-muted)") }, document.createTextNode("Revenue mix")));
     svg.appendChild(el("text", { x: cx, y: cy + 18, "text-anchor": "middle", class: "value-text", "font-size": "22", "font-weight": "600" }, document.createTextNode("FY25")));
     container.appendChild(svg);
   };
@@ -243,8 +243,8 @@
       const y = m.t + i * rowH + rowH / 2;
       const bw = Math.max(3, d.value / max * iw);
       svg.appendChild(el("text", { x: m.l - 12, y: y + 4, class: "tick-text", "text-anchor": "end", "font-size": "12.5" }, document.createTextNode(d.label)));
-      svg.appendChild(el("rect", { x: m.l, y: y - 9, width: iw, height: 18, rx: 4, fill: cssVar("var(--grey-pale)") }));
-      const bar = el("rect", { x: m.l, y: y - 9, width: bw, height: 18, rx: 4, fill: cssVar(d.color || cfg.color || "var(--ink)"), style: "cursor:pointer" });
+      svg.appendChild(el("rect", { x: m.l, y: y - 9, width: iw, height: 18, rx: 4, fill: cssVar("var(--c-track)") }));
+      const bar = el("rect", { x: m.l, y: y - 9, width: bw, height: 18, rx: 4, fill: cssVar(d.color || cfg.color || "var(--c-fg)"), style: "cursor:pointer" });
       bar.addEventListener("mousemove", (e) => ttShow(`<div class="tt-title">${d.label}</div><div class="tt-row">${cfg.unit || ""}<b>${cfg.format ? cfg.format(d.value) : fmt(d.value)}</b></div>`, e.clientX, e.clientY));
       bar.addEventListener("mouseleave", ttHide);
       svg.appendChild(bar);
@@ -265,16 +265,16 @@
     cfg.data.forEach((d, i) => {
       const y = m.t + i * rowH + rowH / 2;
       svg.appendChild(el("text", { x: m.l - 12, y: y, class: "tick-text", "text-anchor": "end", "font-size": "12.5", "font-weight": "600", "dominant-baseline": "middle" }, document.createTextNode(d.label)));
-      svg.appendChild(el("rect", { x: m.l, y: y - 8, width: iw, height: 16, rx: 4, fill: cssVar("var(--grey-pale)") }));
+      svg.appendChild(el("rect", { x: m.l, y: y - 8, width: iw, height: 16, rx: 4, fill: cssVar("var(--c-track)") }));
       // current
       svg.appendChild(el("rect", { x: m.l, y: y - 8, width: Math.max(3, d.current / 100 * iw), height: 16, rx: 4, fill: cssVar(d.color) }));
       // peer marker
       const bx = m.l + d.benchmark / 100 * iw;
-      svg.appendChild(el("line", { x1: bx, y1: y - 13, x2: bx, y2: y + 13, stroke: cssVar("var(--grey-med)"), "stroke-width": 2, "stroke-dasharray": "3 2" }));
+      svg.appendChild(el("line", { x1: bx, y1: y - 13, x2: bx, y2: y + 13, stroke: cssVar("var(--c-muted)"), "stroke-width": 2, "stroke-dasharray": "3 2" }));
       // target marker (yellow)
       const tx = m.l + d.target / 100 * iw;
       svg.appendChild(el("line", { x1: tx, y1: y - 13, x2: tx, y2: y + 13, stroke: cssVar("var(--ey-yellow)"), "stroke-width": 3 }));
-      svg.appendChild(el("circle", { cx: tx, cy: y - 13, r: 3, fill: cssVar("var(--ey-yellow)"), stroke: cssVar("var(--ink)"), "stroke-width": 1 }));
+      svg.appendChild(el("circle", { cx: tx, cy: y - 13, r: 3, fill: cssVar("var(--ey-yellow)"), stroke: cssVar("var(--c-fg)"), "stroke-width": 1 }));
       // value label
       svg.appendChild(el("text", { x: m.l + iw + 8, y: y, class: "value-text", "font-size": "12", "font-weight": "700", "dominant-baseline": "middle" }, document.createTextNode(d.current)));
     });
@@ -343,10 +343,10 @@
     // area
     const line = cfg.data.map((v, i) => `${i ? "L" : "M"} ${xs[i]} ${yFor(v)}`).join(" ");
     svg.appendChild(el("path", { d: `${line} L ${xs[xs.length - 1]} ${yFor(0)} L ${xs[0]} ${yFor(0)} Z`, fill: "url(#vcap)" }));
-    svg.appendChild(el("path", { d: line, fill: "none", stroke: cssVar("var(--ink)"), "stroke-width": 2.5, "stroke-linecap": "round", "stroke-linejoin": "round" }));
+    svg.appendChild(el("path", { d: line, fill: "none", stroke: cssVar("var(--c-fg)"), "stroke-width": 2.5, "stroke-linecap": "round", "stroke-linejoin": "round" }));
     cfg.data.forEach((v, i) => {
       const last = i === cfg.data.length - 1;
-      svg.appendChild(el("circle", { cx: xs[i], cy: yFor(v), r: last ? 6 : 3, fill: last ? cssVar("var(--ey-yellow)") : cssVar("var(--ink)"), stroke: last ? cssVar("var(--ink)") : "none", "stroke-width": last ? 1.5 : 0 }));
+      svg.appendChild(el("circle", { cx: xs[i], cy: yFor(v), r: last ? 6 : 3, fill: last ? cssVar("var(--ey-yellow)") : cssVar("var(--c-fg)"), stroke: last ? cssVar("var(--c-fg)") : "none", "stroke-width": last ? 1.5 : 0 }));
       const band = el("rect", { x: xs[i] - iw / cfg.labels.length / 2, y: m.t, width: iw / cfg.labels.length, height: ih, fill: "transparent", style: "cursor:crosshair" });
       band.addEventListener("mousemove", (e) => ttShow(`<div class="tt-title">${cfg.labels[i]}</div><div class="tt-row">Cumulative value<b>₹${v} Cr</b></div>`, e.clientX, e.clientY));
       band.addEventListener("mouseleave", ttHide);
@@ -382,7 +382,7 @@
       g.appendChild(el("rect", { x: x0, y: y - 11, width: bw, height: 22, rx: 5, fill: cssVar(p.color), "fill-opacity": .18, stroke: cssVar(p.color), "stroke-width": 2 }));
       // milestone diamond at end
       const mx = x0 + bw, s = 6;
-      g.appendChild(el("path", { d: `M ${mx} ${y - s} L ${mx + s} ${y} L ${mx} ${y + s} L ${mx - s} ${y} Z`, fill: cssVar("var(--ey-yellow)"), stroke: cssVar("var(--ink)"), "stroke-width": 1 }));
+      g.appendChild(el("path", { d: `M ${mx} ${y - s} L ${mx + s} ${y} L ${mx} ${y + s} L ${mx - s} ${y} Z`, fill: cssVar("var(--ey-yellow)"), stroke: cssVar("var(--c-fg)"), "stroke-width": 1 }));
       g.addEventListener("mousemove", (e) => ttShow(`<div class="tt-title">${p.no} · ${p.name}</div><div class="tt-row">${p.weeks}</div><div class="tt-row" style="color:rgba(255,255,255,.7)">◆ ${p.deliverable}</div>`, e.clientX, e.clientY));
       g.addEventListener("mouseleave", ttHide);
       svg.appendChild(g);
