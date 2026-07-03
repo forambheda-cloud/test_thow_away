@@ -25,6 +25,26 @@ statement moments.
 4. **Our approach & methodology** — four-phase plan, indicative timeline (Gantt),
    value-capture curve, governance model and deliverables.
 
+## Tuning to your context (meeting notes)
+
+Section 1 has an **"Add meeting notes"** action. Paste qualitative notes from your
+client conversations and the app (entirely in-browser — nothing is uploaded):
+
+- detects **themes** (people cost, structure & spans, talent, operating model,
+  digital, leadership) and pulls out **verbatim quotes**;
+- generates **"Insights from your conversations"** cards that connect what the
+  client *said* to what the diagnostic *numbers already show* (e.g. a comment on
+  attrition surfaces the 24% vs 15% peer figure and the ₹38 Cr at stake), ordered
+  by value at stake;
+- flags which baseline challenges the client actually raised;
+- swaps the "what we heard" quotes for ones captured from the notes.
+
+**Notes are qualitative only — they never change any figure.** The numbers are
+fixed facts; the notes only decide which of them the storyline emphasises. Applied
+notes persist across reloads (localStorage); **Reset to demo** clears them. Use the
+**Load example notes** link in the modal to see it work instantly. `exampleNotes`
+lives in `assets/js/data.js`; the detection logic is in `assets/js/notes.js`.
+
 ## Running it
 
 No build step. Any of these work:

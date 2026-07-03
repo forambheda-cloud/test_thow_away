@@ -79,14 +79,15 @@ window.EY_DATA = {
       { icon: "demand", title: "Demand volatility", text: "End-market cyclicality and inventory corrections are pressuring capacity utilisation and cash.", source: "media" }
     ],
 
-    // Company-specific challenges (what we heard / read) with source tags
+    // Company-specific challenges (what we heard / read) with source tags.
+    // `theme` links each to the qualitative signals detected in meeting notes.
     clientChallenges: [
-      { title: "Manpower cost outrunning growth", text: "Manpower cost has risen from 12.1% to 14.0% of revenue in four years — ~250 bps above peer median, roughly ₹120 Cr of annual drag.", source: "notes", tag: "CFO roundtable · 12 Jun 26" },
-      { title: "Too many layers, narrow spans", text: "Nine layers from CEO to shop floor and an average span of control of 4.8 are slowing decisions and inflating supervisory cost.", source: "notes", tag: "COO review · 18 Jun 26" },
-      { title: "Unfinished post-merger integration", text: "The 2023 German acquisition still runs duplicated corporate and finance functions; target synergies are ~60% captured.", source: "report", tag: "Annual Report FY25" },
-      { title: "Engineering talent attrition", text: "White-collar engineering attrition of ~24% is delaying NPD programmes and stretching delivery timelines.", source: "linkedin", tag: "LinkedIn talent signals" },
-      { title: "Fragmented shared services", text: "Three separate finance teams and three ERP instances across business units create rework and limited transparency.", source: "notes", tag: "CFO roundtable · 12 Jun 26" },
-      { title: "Leadership succession risk", text: "Around 40% of plant leadership is retirement-eligible within four years, with succession coverage below 35%.", source: "notes", tag: "CHRO discussion · 24 Jun 26" }
+      { theme: "cost", title: "Manpower cost outrunning growth", text: "Manpower cost has risen from 12.1% to 14.0% of revenue in four years — ~250 bps above peer median, roughly ₹120 Cr of annual drag.", source: "notes", tag: "CFO roundtable · 12 Jun 26" },
+      { theme: "structure", title: "Too many layers, narrow spans", text: "Nine layers from CEO to shop floor and an average span of control of 4.8 are slowing decisions and inflating supervisory cost.", source: "notes", tag: "COO review · 18 Jun 26" },
+      { theme: "operating", title: "Unfinished post-merger integration", text: "The 2023 German acquisition still runs duplicated corporate and finance functions; target synergies are ~60% captured.", source: "report", tag: "Annual Report FY25" },
+      { theme: "talent", title: "Engineering talent attrition", text: "White-collar engineering attrition of ~24% is delaying NPD programmes and stretching delivery timelines.", source: "linkedin", tag: "LinkedIn talent signals" },
+      { theme: "digital", title: "Fragmented shared services", text: "Three separate finance teams and three ERP instances across business units create rework and limited transparency.", source: "notes", tag: "CFO roundtable · 12 Jun 26" },
+      { theme: "leadership", title: "Leadership succession risk", text: "Around 40% of plant leadership is retirement-eligible within four years, with succession coverage below 35%.", source: "notes", tag: "CHRO discussion · 24 Jun 26" }
     ],
 
     // Verbatim-style callouts from meeting notes
@@ -100,7 +101,21 @@ window.EY_DATA = {
       { type: "report", label: "Annual Report & investor deck", detail: "Meridian Industrials FY25" },
       { type: "linkedin", label: "LinkedIn talent signals", detail: "Headcount, hiring & attrition trends" },
       { type: "media", label: "Verified media & industry data", detail: "Sector press and analyst notes" }
-    ]
+    ],
+
+    // Example qualitative notes to demo the "tune from your notes" engine.
+    // Notes are QUALITATIVE only — they surface insights against the fixed
+    // numbers; they never overwrite the quantitative data.
+    exampleNotes:
+`Kick-off conversations with the CFO, COO and CHRO — 1–2 July 2026.
+
+CFO: "We are hiring faster than we are getting more productive." Very focused on the people-cost line and protecting margin; wants a hard number on where the manpower cost can come down. Feels the cost base is creeping up every year.
+
+COO: "Every decision needs six sign-offs." Frustrated by how many layers and approvals sit between him and the shop floor — says the hierarchy is too deep and it is slowing everything down. Also flagged that the 2023 acquisition is still not integrated — duplicated finance teams and multiple ERP systems.
+
+CHRO: Attrition is the biggest worry, especially in engineering and design — good people keep leaving and roles stay open for months. Also nervous about succession: a large chunk of plant leadership can retire in the next few years and the bench is thin.
+
+Board wants to protect margin and still scale into new export markets without the cost base ballooning.`
   },
 
   /* ---- Section 2 : Why EY ---------------------------------------------- */

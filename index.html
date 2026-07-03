@@ -136,7 +136,7 @@
   </div>
 </section>
 
-<section class="section alt">
+<section class="section alt" id="understanding-challenges">
   <div class="wrap">
     <div class="section-head reveal">
       <div class="section-num">D</div>
@@ -146,6 +146,11 @@
         <p class="lead">What we heard and read — each mapped to its source: leadership conversations, your annual report, LinkedIn talent signals and verified media.</p>
       </div>
     </div>
+
+    <!-- Meeting-notes context: qualitative input → insights from the numbers -->
+    <div class="reveal" id="uContextCta"></div>
+    <div class="reveal" id="uInsights" style="margin-bottom:34px"></div>
+
     <div class="grid g3 reveal" id="uClientCards" style="margin-bottom:34px"></div>
     <div class="grid g2 reveal" id="uVoices"></div>
   </div>
@@ -389,6 +394,33 @@
   <span class="close" id="ribbonClose" title="dismiss">✕</span>
 </div>
 
+<!-- Meeting-notes modal -->
+<div class="modal-overlay" id="notesModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="notesModalTitle">
+    <button class="modal-close" id="notesCloseBtn" aria-label="Close">✕</button>
+    <div class="modal-eyebrow">Tune to your context</div>
+    <h3 id="notesModalTitle">Add your meeting notes</h3>
+    <p class="modal-sub">Paste notes from your client conversations. They're read <b>on your device only</b> and used to surface insights from the diagnostic — connecting what you heard to the numbers. <b>No figures are changed;</b> the notes only shape the emphasis of the storyline.</p>
+
+    <div class="notes-field">
+      <div class="notes-field-top">
+        <label for="notesInput">Meeting notes <span class="text-muted">(qualitative)</span></label>
+        <button class="link-btn" id="loadExampleBtn" type="button">Load example notes</button>
+      </div>
+      <textarea id="notesInput" rows="9" placeholder="e.g. Met the CFO and COO on 2 July. They're worried people cost keeps creeping up… every decision needs too many sign-offs… attrition in engineering is the biggest concern… the acquisition still isn't integrated…"></textarea>
+    </div>
+
+    <div class="detect-preview" id="detectPreview"></div>
+
+    <div class="modal-actions">
+      <button class="preset-btn primary" id="applyNotesBtn" type="button">Apply to proposal</button>
+      <button class="preset-btn ghost" id="cancelNotesBtn" type="button">Cancel</button>
+      <button class="preset-btn ghost reset" id="resetAllBtn" type="button" style="margin-left:auto">Reset to demo</button>
+    </div>
+  </div>
+</div>
+
 <script src="assets/js/data.js"></script>
 <script src="assets/js/charts.js"></script>
+<script src="assets/js/notes.js"></script>
 <script src="assets/js/app.js"></script>
