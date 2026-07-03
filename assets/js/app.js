@@ -92,13 +92,15 @@
     // headcount
     C.hbars($('#uHeadcount'), { data: U.headcount, color:'var(--ink-2)', labelW:150 });
 
-    // industry challenge cards
-    $('#uIndustryCards').innerHTML = U.industryChallenges.map(c=>`
-      <div class="card hoverable">
-        <div class="card-icon">${icon(c.icon)}</div>
-        <h3>${c.title}</h3>
-        <p>${c.text}</p>
-        <div style="margin-top:14px">${srcTag(c.source)}</div>
+    // industry challenges — de-boxed, hairline-topped editorial rows
+    $('#uIndustryCards').innerHTML = U.industryChallenges.map((c,i)=>`
+      <div class="ind-row">
+        <span class="ind-no">${String(i+1).padStart(2,'0')}</span>
+        <div class="ind-body">
+          <div class="ind-ic">${icon(c.icon,18)}</div>
+          <h4>${c.title}</h4>
+          <p>${c.text}</p>
+        </div>
       </div>`).join('');
 
     renderContextDependent();
@@ -118,14 +120,17 @@
     const heardByTheme = {};
     if (ctxResult) ctxResult.insights.forEach(i => { if (i.heard) heardByTheme[i.key] = i.heard; });
 
-    // editorial, number-led challenge cards
-    $('#uClientCards').innerHTML = U.clientChallenges.map(c => {
+    // editorial ledger — oversized numerals, hairlines, quiet context aside
+    $('#uClientCards').innerHTML = U.clientChallenges.map((c,i) => {
       const heard = heardByTheme[c.theme];
-      return `<div class="chal-card" style="--c:${cv(c.color)}">
-        <div class="cc-stat">${c.stat}<span class="u">${c.unit || ''}</span></div>
-        <div class="cc-head">${c.headline}</div>
-        <div class="cc-line">${c.line}</div>
-        ${heard ? `<div class="cc-quote">“${esc(heard)}”</div>` : ``}
+      return `<div class="leak" style="--c:${cv(c.color)}">
+        <span class="leak-no">${String(i+1).padStart(2,'0')}</span>
+        <div class="leak-fig"><span class="lf-n">${c.stat}</span><span class="lf-u">${c.unit || ''}</span></div>
+        <div class="leak-txt">
+          <h3>${c.headline}</h3>
+          <p>${c.line}</p>
+          ${heard ? `<p class="leak-aside">“${esc(heard)}”</p>` : ``}
+        </div>
       </div>`;
     }).join('');
 

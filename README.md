@@ -63,11 +63,18 @@ tablet in the room) and print-friendly (File → Print / Save as PDF renders cle
 
 ```
 index.html            # structure, nav, section scaffolding, mount points
+assets/css/fonts.css  # self-contained (base64) Fraunces + Space Grotesk webfonts
 assets/css/ey.css     # the EY design system (colours, type, components, charts)
 assets/js/data.js     # ALL content lives here  ← edit this to use real data
 assets/js/charts.js   # dependency-free SVG charts (radar, gauge, line, bubble, gantt…)
 assets/js/app.js      # rendering + the interactive Compass logic
 ```
+
+**Art direction:** a cinematic dark theme — deep charcoal with EY-yellow accents
+and spectrum light, an editorial serif (**Fraunces**) for display headlines and a
+grotesk (**Space Grotesk**) for numerals and UI, with the data charts presented as
+bright white "spotlight" panels floating on the dark. Fonts are base64-embedded so
+it works fully offline. The chart palette stays validated for those white surfaces.
 
 ## Editing the data (use your real client data)
 

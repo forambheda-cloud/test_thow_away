@@ -598,6 +598,216 @@ input[type="range"].ey-range::-moz-range-thumb {
 .stat .stat-val { font-size: clamp(2.2rem, 4.2vw, 3.3rem); font-weight: 200; }
 .stat.accent .stat-val b { font-weight: 600; }
 
+/* ============================================================================
+   EDITORIAL ELEVATION — dramatic scale, hairlines, de-boxed, art-directed
+   ========================================================================== */
+
+/* more air */
+.section { padding: clamp(84px, 12vh, 148px) 0; }
+.wrap { max-width: 1220px; padding: 0 40px; }
+@media (max-width: 620px) { .wrap { padding: 0 22px; } }
+
+/* Editorial kicker */
+.kicker { display: inline-flex; align-items: center; gap: 12px; font-size: .72rem; font-weight: 700; letter-spacing: .26em; text-transform: uppercase; color: var(--ink); margin-bottom: 22px; }
+.kicker::before { content: ""; width: 26px; height: 3px; background: var(--ey-yellow); }
+
+/* Chapter opener (restyle of .section-head) — giant ghost index, big head */
+.section-head { display: block; position: relative; margin-bottom: 60px; }
+.section-head .section-num {
+  position: absolute; right: -6px; top: 50%; transform: translateY(-54%);
+  font-size: clamp(6rem, 15vw, 13rem); font-weight: 100; line-height: .8;
+  color: var(--ink); opacity: .05; letter-spacing: -.05em; z-index: 0; pointer-events: none;
+}
+.section-head .titles { position: relative; z-index: 1; max-width: 860px; padding-top: 4px; }
+.section-head .titles .yellow-rule { width: 46px; height: 4px; margin-bottom: 22px; }
+.section-head h2 { font-size: clamp(2.1rem, 5vw, 3.7rem); font-weight: 200; letter-spacing: -.035em; line-height: 1.02; }
+.section-head h2 b { font-weight: 600; }
+.section-head .lead { font-size: clamp(1.02rem, 1.5vw, 1.3rem); color: var(--text-secondary); margin-top: 18px; font-weight: 300; max-width: 640px; }
+@media (max-width: 720px) { .section-head .section-num { font-size: 7rem; opacity: .045; } }
+
+/* De-boxed stat tiles — hairline rule, oversized numeral */
+.stat { background: none; border: none; border-radius: 0; box-shadow: none; padding: 22px 0 0; overflow: visible; }
+.stat::before { content: ""; position: static; display: block; width: 100%; height: 2px; background: var(--ink); margin-bottom: 18px; }
+.stat.accent::before { background: var(--ey-yellow); }
+.stat .stat-val { font-size: clamp(2.6rem, 5.2vw, 4rem); font-weight: 150; letter-spacing: -.04em; }
+.stat .stat-label { font-size: .8rem; font-weight: 600; letter-spacing: .01em; margin-top: 12px; }
+.stat .stat-sub { font-size: .76rem; }
+
+/* Value-leak ledger — the editorial showcase */
+.ledger { border-top: 2px solid var(--ink); }
+.leak {
+  display: grid; grid-template-columns: 2.6rem minmax(140px, 24%) 1fr; gap: 30px; align-items: start;
+  padding: 38px 0; border-bottom: 1px solid var(--border); position: relative;
+  transition: background .25s var(--ease);
+}
+.leak::before { content: ""; position: absolute; left: -20px; top: 38px; bottom: 38px; width: 3px; background: var(--c, var(--ey-yellow)); opacity: 0; transition: opacity .25s var(--ease); }
+.leak:hover::before { opacity: 1; }
+.leak-no { font-size: .78rem; font-weight: 700; letter-spacing: .12em; color: var(--grey-med); padding-top: 1.4rem; }
+.leak-fig { line-height: .78; white-space: nowrap; }
+.leak-fig .lf-n { font-size: clamp(3.4rem, 7vw, 6rem); font-weight: 150; letter-spacing: -.05em; color: var(--ink); font-variant-numeric: tabular-nums; }
+.leak-fig .lf-u { font-size: 1.05rem; font-weight: 600; color: var(--grey-med); margin-left: 8px; }
+.leak-txt h3 { font-size: clamp(1.2rem, 2vw, 1.5rem); font-weight: 600; letter-spacing: -.015em; margin: .5rem 0 .45rem; }
+.leak-txt > p { font-size: .98rem; color: var(--text-secondary); margin: 0; max-width: 44ch; }
+.leak-aside { margin: 16px 0 0 !important; font-style: italic; color: var(--ink); border-left: 2px solid var(--ey-yellow); padding-left: 15px; font-size: .96rem; line-height: 1.5; max-width: 52ch; }
+@media (max-width: 780px) {
+  .leak { grid-template-columns: 1fr; gap: 10px; padding: 30px 0; }
+  .leak-no { padding-top: 0; }
+  .leak-fig { margin: 2px 0 6px; }
+}
+
+/* Industry challenges — de-boxed hairline rows */
+.ind-row { border-top: 1px solid var(--border); padding: 26px 0 4px; }
+.ind-row .ind-no { font-size: .72rem; font-weight: 700; letter-spacing: .12em; color: var(--grey-light); }
+.ind-row .ind-ic { color: var(--ink); margin: 12px 0 12px; }
+.ind-row h4 { font-size: 1.12rem; font-weight: 600; letter-spacing: -.01em; margin: 0 0 6px; }
+.ind-row p { font-size: .92rem; color: var(--text-secondary); margin: 0; }
+
+/* Larger, more editorial pull-quotes */
+.pullquote { padding: 52px 38px 32px; border-left-width: 4px; }
+.pullquote::before { font-size: 4.6rem; top: 12px; left: 30px; }
+.pullquote p { font-size: clamp(1.45rem, 2.4vw, 2rem); font-weight: 200; letter-spacing: -.02em; line-height: 1.28; }
+
+/* Flatter, airier panels & cards */
+.panel { box-shadow: none; padding: 30px; }
+.card { box-shadow: none; }
+.card.hoverable:hover { box-shadow: var(--shadow-md); }
+.section-head + .grid, .section-head + .split { margin-top: 4px; }
+
+/* Bigger highlight underline */
+.hl { background: linear-gradient(transparent 58%, var(--ey-yellow) 58%); }
+
+/* ============================================================================
+   CINEMATIC DARK THEME — art-directed editorial skin
+   Deep charcoal + spectrum light · Fraunces display serif · Space Grotesk
+   numerals & UI · charts as white "spotlight" panels floating on dark.
+   ========================================================================== */
+:root {
+  --bg: #0f0f17; --bg-2: #14141e; --panel-dark: #191922;
+  --hair: rgba(255,255,255,.09); --hair-2: rgba(255,255,255,.17);
+  --on: rgba(255,255,255,.94); --on-2: rgba(255,255,255,.6); --on-3: rgba(255,255,255,.4);
+  --font: "Space Grotesk", "Segoe UI", Arial, Helvetica, sans-serif;
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+}
+body { background: var(--bg); color: var(--on); }
+::selection { background: var(--ey-yellow); color: #14141c; }
+
+/* Editorial display type (serif) on the big moments */
+.hero h1, .divider h2, .statement .q, .section-head h2, .pullquote p, .leak-txt h3 {
+  font-family: var(--font-display); font-weight: 500; letter-spacing: -.02em;
+}
+.hero h1 b, .divider h2 b, .section-head h2 b, .statement .q b { font-weight: 600; }
+.hero h1 { font-weight: 500; }
+.divider h2 { font-weight: 500; }
+.section-head h2 { font-weight: 500; letter-spacing: -.025em; }
+
+/* Sections dark with ambient spectrum glow */
+.section { background: var(--bg); color: var(--on); position: relative; overflow: hidden; }
+.section.alt { background: var(--bg-2); }
+.section::before {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(950px 520px at 86% -8%, rgba(61,16,138,.20), transparent 62%),
+    radial-gradient(760px 480px at 2% 108%, rgba(24,140,229,.13), transparent 60%);
+}
+.section > .wrap { position: relative; z-index: 1; }
+
+/* Nav */
+.nav { background: rgba(14,14,21,.72); border-bottom: 1px solid var(--hair); }
+.nav.scrolled, .nav[style] { box-shadow: none !important; }
+.nav-title { color: var(--on-2); } .nav-title b { color: var(--on); }
+.nav-link { color: var(--on-2); }
+.nav-link:hover { background: rgba(255,255,255,.07); color: var(--on); }
+.nav-link.active { color: var(--on); }
+.nav-link .num { color: var(--on-3); } .nav-link.active .num { color: var(--ey-yellow); }
+.ey-logo .word { color: #fff; }
+
+/* Chapter opener on dark */
+.section-head h2 { color: var(--on); }
+.section-head .lead { color: var(--on-2); }
+.section-head .lead .text-muted { color: var(--on-3); }
+.section-head .section-num { color: #fff; opacity: .05; }
+
+/* Stat tiles — de-boxed, luminous */
+.stat::before { background: var(--hair-2); }
+.stat.accent::before { background: var(--ey-yellow); }
+.stat .stat-val { color: #fff; }
+.stat.accent .stat-val b { color: var(--ey-yellow); }
+.stat .stat-label { color: var(--on-2); }
+.stat .stat-sub { color: var(--on-3); }
+#uProfileLead { color: var(--on-2); } #uProfileLead .text-muted { color: var(--on-3); }
+
+/* Charts live in bright white "spotlight" panels */
+.panel { background: #fff; color: var(--text-primary); border: none; border-radius: 12px; box-shadow: 0 28px 72px rgba(0,0,0,.5); }
+.panel .panel-title { color: var(--ink); }
+.panel .panel-note, .panel .text-muted, .panel .table-toggle { color: var(--grey-med); }
+.panel .legend .item { color: var(--text-secondary); }
+
+/* Value-leak ledger on dark */
+.ledger { border-top-color: var(--hair-2); }
+.leak { border-bottom-color: var(--hair); }
+.leak-no { color: var(--on-3); }
+.leak-fig .lf-n { color: #fff; }
+.leak-fig .lf-u { color: var(--on-2); }
+.leak:hover .lf-n { color: var(--ey-yellow); }
+.leak-txt h3 { color: #fff; }
+.leak-txt > p { color: var(--on-2); }
+.leak-aside { color: var(--on); }
+
+/* Industry rows on dark */
+.ind-row { border-top-color: var(--hair); }
+.ind-row .ind-no { color: var(--on-3); }
+.ind-row .ind-ic { color: var(--ey-yellow); }
+.ind-row h4 { color: #fff; }
+.ind-row p { color: var(--on-2); }
+
+/* Pull-quotes on dark */
+.pullquote { background: rgba(255,255,255,.02); border-color: var(--hair); border-left-color: var(--ey-yellow); }
+.pullquote p { color: #fff; }
+.pullquote cite { color: #fff; } .pullquote cite span { color: var(--on-3); }
+
+/* Discreet context link */
+.ctx-link { color: var(--on-3); }
+.ctx-link:hover { color: #fff; background: rgba(255,255,255,.06); box-shadow: inset 0 0 0 1px var(--hair); }
+
+/* Dark content cards (Why EY, sources) */
+.card { background: var(--panel-dark); border: 1px solid var(--hair); color: var(--on); box-shadow: none; }
+.card h3 { color: #fff; } .card p { color: var(--on-2); }
+.card .card-icon { background: rgba(255,255,255,.06); color: #fff; }
+.card .text-muted { color: var(--on-3); }
+.card .section-num { color: rgba(255,255,255,.14); }
+.card.hoverable:hover { box-shadow: 0 22px 54px rgba(0,0,0,.55); border-color: var(--hair-2); transform: translateY(-3px); }
+.eyebrow { color: var(--on-2); } .panel .eyebrow { color: var(--grey-med); }
+
+/* Case studies dark */
+.case { background: var(--panel-dark); border-color: var(--hair); box-shadow: none; }
+.case .case-top { border-bottom-color: var(--hair); }
+.case .case-sector { color: #fff; }
+.case .case-line { color: var(--on-2); } .case .case-line .k { color: var(--on-3); }
+.case .case-impacts { background: rgba(255,255,255,.03); }
+.case .impact { border-right-color: var(--hair); }
+.case .impact .iv { color: #fff; } .case .impact .il { color: var(--on-3); }
+
+/* Team dark */
+.member .m-name { color: #fff; } .member .m-exp { color: var(--on-2); }
+
+/* Phases dark */
+.phase { background: var(--panel-dark); border-color: var(--hair); }
+.phase .p-no { color: rgba(255,255,255,.16); }
+.phase .p-name { color: #fff; } .phase .p-weeks { color: var(--on-3); }
+.phase li { color: var(--on-2); }
+.phase .p-deliv { border-top-color: var(--hair); } .phase .p-deliv .k { color: var(--on-3); } .phase .p-deliv .v { color: #fff; }
+
+/* Deliverables dark */
+.deliv-item { background: var(--panel-dark); border-color: var(--hair); color: var(--on); }
+
+/* Compass controls on dark (buttons live outside the white panels) */
+.compass-controls .preset-btn { background: transparent; color: var(--on); border-color: var(--hair-2); }
+.compass-controls .preset-btn:hover { background: rgba(255,255,255,.08); border-color: var(--hair-2); }
+.compass-controls .preset-btn.active { background: #fff; color: var(--ink); border-color: #fff; }
+.compass-controls .preset-btn.active .kdot { background: var(--ey-yellow); }
+.compass-controls .preset-btn .kdot { background: var(--on-3); }
+#benchToggle.active { background: #fff; color: var(--ink); border-color: #fff; }
+
 /* Print */
 @media print {
   .nav, .nav-progress, .demo-ribbon, .hero-scroll, .table-toggle { display: none !important; }
