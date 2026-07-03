@@ -142,16 +142,16 @@
       <div class="section-num">D</div>
       <div class="titles">
         <div class="yellow-rule"></div>
-        <h2>Challenges <b>Meridian</b> is facing</h2>
-        <p class="lead">What we heard and read — each mapped to its source: leadership conversations, your annual report, LinkedIn talent signals and verified media.</p>
+        <h2>Where <b>Meridian</b> leaks value</h2>
+        <p class="lead">Six numbers that frame the opportunity.</p>
       </div>
     </div>
 
-    <!-- Meeting-notes context: qualitative input → insights from the numbers -->
+    <!-- discreet affordance to add qualitative context (no callout) -->
     <div class="reveal" id="uContextCta"></div>
-    <div class="reveal" id="uInsights" style="margin-bottom:34px"></div>
+    <div id="uInsights" hidden></div>
 
-    <div class="grid g3 reveal" id="uClientCards" style="margin-bottom:34px"></div>
+    <div class="grid g3 reveal" id="uClientCards" style="margin-bottom:44px"></div>
     <div class="grid g2 reveal" id="uVoices"></div>
   </div>
 </section>
@@ -398,14 +398,14 @@
 <div class="modal-overlay" id="notesModal" hidden>
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="notesModalTitle">
     <button class="modal-close" id="notesCloseBtn" aria-label="Close">✕</button>
-    <div class="modal-eyebrow">Tune to your context</div>
-    <h3 id="notesModalTitle">Add your meeting notes</h3>
-    <p class="modal-sub">Paste notes from your client conversations. They're read <b>on your device only</b> and used to surface insights from the diagnostic — connecting what you heard to the numbers. <b>No figures are changed;</b> the notes only shape the emphasis of the storyline.</p>
+    <div class="modal-eyebrow">Add context</div>
+    <h3 id="notesModalTitle">Add qualitative context</h3>
+    <p class="modal-sub">Paste notes from your client conversations. They're read <b>on your device only</b> and used to add nuance to the analysis — bringing forward the points your client raised. <b>No figures are changed;</b> the context only shapes the emphasis.</p>
 
     <div class="notes-field">
       <div class="notes-field-top">
-        <label for="notesInput">Meeting notes <span class="text-muted">(qualitative)</span></label>
-        <button class="link-btn" id="loadExampleBtn" type="button">Load example notes</button>
+        <label for="notesInput">Conversation notes</label>
+        <button class="link-btn" id="loadExampleBtn" type="button">Load example</button>
       </div>
       <textarea id="notesInput" rows="9" placeholder="e.g. Met the CFO and COO on 2 July. They're worried people cost keeps creeping up… every decision needs too many sign-offs… attrition in engineering is the biggest concern… the acquisition still isn't integrated…"></textarea>
     </div>

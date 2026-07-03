@@ -104,94 +104,57 @@
     renderContextDependent();
   }
 
-  // Re-rendered whenever meeting notes change; never touches the numeric tiles.
+  const ROLE = { cfo:'Chief Financial Officer', coo:'Chief Operating Officer', chro:'Chief HR Officer', ceo:'Chief Executive', cto:'Chief Technology Officer', cio:'Chief Information Officer', md:'Managing Director', chairman:'Chairman', board:'Board' };
+  function speakerOf(q) {
+    const m = q.match(/^\s*(CFO|COO|CHRO|CEO|CTO|CIO|MD|Chairman|Board)\s*[:\-–—]\s*/i);
+    if (m) return { who: ROLE[m[1].toLowerCase()] || 'Leadership', quote: q.slice(m[0].length).replace(/^["“]|["”]$/g,'').trim() };
+    return { who: 'Client leadership', quote: q.replace(/^["“]|["”]$/g,'').trim() };
+  }
+
+  // Re-rendered whenever added context changes; never touches the numeric tiles.
   function renderContextDependent() {
     const U = D.understanding;
-    const flagged = new Set(ctxResult ? ctxResult.themes : []);
-    $('#uClientCards').innerHTML = U.clientChallenges.map(c=>{
-      const isFlag = flagged.has(c.theme);
-      return `<div class="card hoverable ${isFlag?'flagged':''}">
-        ${isFlag?'<span class="flag-tag">◆ Raised in your notes</span>':''}
-        <h3>${c.title}</h3>
-        <p>${c.text}</p>
-        <div style="margin-top:14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">${srcTag(c.source)}<span class="chip">${c.tag}</span></div>
+    // added context quietly appends a qualitative line to the matching card
+    const heardByTheme = {};
+    if (ctxResult) ctxResult.insights.forEach(i => { if (i.heard) heardByTheme[i.key] = i.heard; });
+
+    // editorial, number-led challenge cards
+    $('#uClientCards').innerHTML = U.clientChallenges.map(c => {
+      const heard = heardByTheme[c.theme];
+      return `<div class="chal-card" style="--c:${cv(c.color)}">
+        <div class="cc-stat">${c.stat}<span class="u">${c.unit || ''}</span></div>
+        <div class="cc-head">${c.headline}</div>
+        <div class="cc-line">${c.line}</div>
+        ${heard ? `<div class="cc-quote">“${esc(heard)}”</div>` : ``}
       </div>`;
     }).join('');
 
-    // voices — use quotes captured from your notes when available
-    const voices = (ctxResult && ctxResult.voices.length) ? ctxResult.voices : U.voices;
-    $('#uVoices').innerHTML = voices.map(v=>`
-      <div class="card" style="border-left:4px solid var(--ey-yellow)">
-        <p style="font-size:1.15rem;font-weight:300;color:var(--ink);line-height:1.4">“${esc(v.quote)}”</p>
-        <div style="margin-top:14px"><b>${esc(v.who)}</b><br><span class="text-muted" style="font-size:.82rem">${esc(v.ctx)}</span></div>
-      </div>`).join('');
+    // editorial pull-quotes — neutral attribution, never labelled as "notes"
+    let voices;
+    if (ctxResult && ctxResult.voices.length) {
+      voices = ctxResult.voices.map(v => { const s = speakerOf(v.quote); return { quote: s.quote, who: s.who, ctx: 'Leadership conversation · Jun 2026' }; });
+    } else { voices = U.voices; }
+    $('#uVoices').innerHTML = voices.map(v => `
+      <blockquote class="pullquote">
+        <p>${esc(v.quote)}</p>
+        <cite>${esc(v.who)}<span>${esc(v.ctx)}</span></cite>
+      </blockquote>`).join('');
 
-    renderContextUI();
+    // discreet "add context" affordance — no banner, no callout
+    const link = $('#uContextCta');
+    if (link) {
+      link.className = 'ctx-row';
+      link.innerHTML = `<button class="ctx-link" id="ctxLink" type="button">${ctxResult ? '✎ Edit context' : '＋ Add context'}</button>`;
+      $('#ctxLink').onclick = openNotesModal;
+    }
+    const ins = $('#uInsights'); if (ins) ins.innerHTML = '';
 
     // sources
-    $('#uSources').innerHTML = U.sources.map(s=>`
+    $('#uSources').innerHTML = U.sources.map(s => `
       <div class="card" style="display:flex;gap:14px;align-items:flex-start">
         <div class="card-icon" style="margin:0;flex:none">${icon(s.type)}</div>
         <div><b>${s.label}</b><br><span class="text-muted" style="font-size:.82rem">${s.detail}</span></div>
       </div>`).join('');
-  }
-
-  /* ---- Meeting-notes context UI (CTA / banner + generated insights) ------ */
-  function insightCard(i) {
-    return `<div class="insight-card" style="--ic:${cv(i.color)}">
-      <div class="ic-top">
-        <span class="ic-dot"></span>
-        <span class="ic-label">${esc(i.label)}</span>
-        <span class="ic-stake">₹${i.stake} Cr at stake</span>
-      </div>
-      ${i.heard ? `<div class="ic-heard">“${esc(i.heard)}”</div>` : ``}
-      <div class="ic-evidence">
-        <span class="ic-ev-k">What the numbers show</span>
-        <div class="ic-ev-v">${esc(i.metricName)}: <b>${esc(i.metricCur)}</b> <span class="text-muted">(peer ${esc(i.metricBench)})</span></div>
-        <div class="ic-sum">${esc(i.summary)}</div>
-      </div>
-    </div>`;
-  }
-
-  function renderContextUI() {
-    const cta = $('#uContextCta'), ins = $('#uInsights');
-    if (!cta || !ins) return;
-    if (!ctxResult) {
-      cta.className = 'context-cta reveal in';
-      cta.innerHTML = `
-        <div class="cc-icon">${icon('notes',22)}</div>
-        <div class="cc-text"><b>Make this yours.</b> Paste notes from your client conversations and we'll surface insights from the numbers — connecting what you heard to the diagnostic. No figures change; the notes only shape the emphasis.</div>
-        <button class="preset-btn primary" id="openNotesBtn" type="button">Add meeting notes</button>`;
-      ins.innerHTML = '';
-    } else {
-      const n = ctxResult.insights.length;
-      cta.className = 'context-banner reveal in';
-      cta.innerHTML = `
-        <div class="cb-left">
-          <span class="badge">◆ Tuned from your notes</span>
-          <span class="cb-txt">${n} theme${n===1?'':'s'} connected to the numbers · ${ctxResult.quotesCount} quote${ctxResult.quotesCount===1?'':'s'} captured — figures unchanged</span>
-        </div>
-        <div class="cb-actions">
-          <button class="preset-btn" id="editNotesBtn" type="button">Edit notes</button>
-          <button class="preset-btn ghost" id="resetNotesBtn" type="button">Reset to demo</button>
-        </div>`;
-      ins.innerHTML = n ? `
-        <div class="insights-head">
-          <div class="yellow-rule"></div>
-          <h3>Insights from your conversations</h3>
-          <p class="text-sec">What your team told us, connected to what the diagnostic already shows — ordered by value at stake. The numbers are unchanged; your notes decide the emphasis.</p>
-        </div>
-        <div class="grid g3">${ctxResult.insights.map(insightCard).join('')}</div>` : '';
-    }
-    cta.classList.add('in'); ins.classList.add('in'); // injected content is always visible
-    bindContextButtons();
-  }
-
-  function bindContextButtons() {
-    const open = $('#openNotesBtn'), edit = $('#editNotesBtn'), reset = $('#resetNotesBtn');
-    if (open) open.onclick = openNotesModal;
-    if (edit) edit.onclick = openNotesModal;
-    if (reset) reset.onclick = () => applyNotesText('');
   }
 
   /* ---- Modal --------------------------------------------------------- */
@@ -213,17 +176,17 @@
     const txt = $('#notesInput').value;
     const r = window.EYContext ? window.EYContext.derive(txt) : { insights: [], quotesCount: 0 };
     if (!txt.trim()) {
-      box.innerHTML = `<span class="dp-empty">Paste notes above — detected themes and captured quotes will appear here as you type.</span>`;
+      box.innerHTML = `<span class="dp-empty">Type or paste above — the points this will emphasise appear here.</span>`;
       return;
     }
     box.innerHTML = `
-      <div class="dp-title">Detected from your notes</div>
+      <div class="dp-title">This will emphasise</div>
       <div class="dp-chips">${
         r.insights.length
           ? r.insights.map(i => `<span class="dchip" style="--ic:${cv(i.color)}"><b>${esc(i.label)}</b> ₹${i.stake} Cr</span>`).join('')
-          : `<span class="dp-empty">No themes matched yet — try mentioning cost, layers, attrition, integration, digital or succession.</span>`
+          : `<span class="dp-empty">Nothing matched yet — try mentioning cost, layers, attrition, integration, digital or succession.</span>`
       }</div>
-      <div class="dp-meta">${r.insights.length} theme${r.insights.length===1?'':'s'} · ${r.quotesCount} quote${r.quotesCount===1?'':'s'} → will generate ${r.insights.length} insight${r.insights.length===1?'':'s'}</div>`;
+      <div class="dp-meta">${r.insights.length} area${r.insights.length===1?'':'s'} of the analysis will be brought forward</div>`;
   }
   function applyNotesText(txt) {
     appliedNotes = (txt && txt.trim()) ? txt : null;

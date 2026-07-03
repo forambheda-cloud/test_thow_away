@@ -69,25 +69,25 @@ window.EY_DATA = {
       { label: "Contract & temp", value: 1200 }
     ],
 
-    // Industry-level challenges (context) with source tags
+    // Industry-level challenges (context) — kept short and scannable
     industryChallenges: [
-      { icon: "margin", title: "Margin compression", text: "Input-cost inflation and low-cost import competition are squeezing gross margins across Indian industrials.", source: "media" },
-      { icon: "talent", title: "Skilled-talent scarcity", text: "Engineering and skilled-trade shortages, an ageing workforce and rising wage inflation outpacing productivity.", source: "media" },
-      { icon: "automation", title: "Industry 4.0 disruption", text: "Automation, IoT and analytics are resetting the productivity frontier; laggards face a widening cost gap.", source: "report" },
-      { icon: "supply", title: "Supply-chain reconfiguration", text: "China+1 and nearshoring are reshaping sourcing, footprint and working-capital needs.", source: "media" },
-      { icon: "esg", title: "ESG & decarbonisation", text: "Scope 1–3 commitments and compliance cost are becoming a licence-to-operate and a customer requirement.", source: "report" },
-      { icon: "demand", title: "Demand volatility", text: "End-market cyclicality and inventory corrections are pressuring capacity utilisation and cash.", source: "media" }
+      { icon: "margin", title: "Margin compression", text: "Input-cost inflation and low-cost imports squeeze margins.", source: "media" },
+      { icon: "talent", title: "Talent scarcity", text: "Skilled-trade shortages and wage inflation outpace productivity.", source: "media" },
+      { icon: "automation", title: "Industry 4.0 shift", text: "Automation resets the productivity frontier; laggards fall behind.", source: "report" },
+      { icon: "supply", title: "Supply-chain reset", text: "China+1 and nearshoring reshape sourcing and footprint.", source: "media" },
+      { icon: "esg", title: "Decarbonisation", text: "ESG commitments become licence-to-operate — and cost.", source: "report" },
+      { icon: "demand", title: "Demand volatility", text: "End-market cycles pressure utilisation and cash.", source: "media" }
     ],
 
-    // Company-specific challenges (what we heard / read) with source tags.
-    // `theme` links each to the qualitative signals detected in meeting notes.
+    // Editorial, number-led challenge cards. Added context (notes) quietly
+    // appends a qualitative line to the matching card — never a separate callout.
     clientChallenges: [
-      { theme: "cost", title: "Manpower cost outrunning growth", text: "Manpower cost has risen from 12.1% to 14.0% of revenue in four years — ~250 bps above peer median, roughly ₹120 Cr of annual drag.", source: "notes", tag: "CFO roundtable · 12 Jun 26" },
-      { theme: "structure", title: "Too many layers, narrow spans", text: "Nine layers from CEO to shop floor and an average span of control of 4.8 are slowing decisions and inflating supervisory cost.", source: "notes", tag: "COO review · 18 Jun 26" },
-      { theme: "operating", title: "Unfinished post-merger integration", text: "The 2023 German acquisition still runs duplicated corporate and finance functions; target synergies are ~60% captured.", source: "report", tag: "Annual Report FY25" },
-      { theme: "talent", title: "Engineering talent attrition", text: "White-collar engineering attrition of ~24% is delaying NPD programmes and stretching delivery timelines.", source: "linkedin", tag: "LinkedIn talent signals" },
-      { theme: "digital", title: "Fragmented shared services", text: "Three separate finance teams and three ERP instances across business units create rework and limited transparency.", source: "notes", tag: "CFO roundtable · 12 Jun 26" },
-      { theme: "leadership", title: "Leadership succession risk", text: "Around 40% of plant leadership is retirement-eligible within four years, with succession coverage below 35%.", source: "notes", tag: "CHRO discussion · 24 Jun 26" }
+      { theme: "cost",       color: "--cat-2", stat: "+250", unit: "bps",    headline: "People cost above peers", line: "14.0% of revenue vs 11.5% — about ₹120 Cr in play" },
+      { theme: "structure",  color: "--cat-1", stat: "9",    unit: "layers", headline: "CEO to shop floor",       line: "Peers run 6–7; average span just 4.8" },
+      { theme: "talent",     color: "--cat-3", stat: "24",   unit: "%",      headline: "Engineering attrition",     line: "Against 15% at peers — programmes slip" },
+      { theme: "operating",  color: "--cat-4", stat: "3",    unit: "ERPs",   headline: "Duplicated back-offices",   line: "2023 acquisition only ~60% integrated" },
+      { theme: "digital",    color: "--cat-5", stat: "2.1",  unit: "/5",     headline: "Shop-floor automation",     line: "Productivity capped vs 3.4 at peers" },
+      { theme: "leadership", color: "--cat-1", stat: "40",   unit: "%",      headline: "Leaders retire-eligible",   line: "Within 4 years; succession cover 34%" }
     ],
 
     // Verbatim-style callouts from meeting notes
