@@ -17,7 +17,7 @@ window.EY_DATA = {
     preparedBy: "EY Business Consulting — People & Organisation / Operations",
     date: "03 July 2026",
     confidentiality: "Strictly Private & Confidential",
-    disclaimer: "Illustrative demonstration — figures are synthetic and for pitch purposes only."
+    disclaimer: "Sample data, for illustration only."
   },
 
   /* ---- Section 1 : Our Understanding of You ----------------------------- */
@@ -28,7 +28,7 @@ window.EY_DATA = {
       hq: "Pune, India",
       listing: "Listed — NSE / BSE",
       description:
-        "A diversified mid-large industrial manufacturer supplying powertrain and braking systems, industrial pumps and motors, and precision-engineered components to automotive, energy and infrastructure customers across India, Europe and North America.",
+        "A mid-large industrial manufacturer. It makes powertrain and braking systems, industrial pumps and motors, and precision components for auto, energy and infrastructure customers in India, Europe and North America.",
       sector: "Diversified Industrials & Auto Components"
     },
 
@@ -122,10 +122,10 @@ Board wants to protect margin and still scale into new export markets without th
   whyEy: {
     lead: "We help industrial companies cut cost and simplify how they are organised.",
     stats: [
-      { label: "Org & cost transformation engagements delivered globally", value: 1200, suffix: "+" },
-      { label: "Companies in our organisation benchmarking database", value: 3500, suffix: "+" },
-      { label: "People & Organisation practitioners in India", value: 220, suffix: "" },
-      { label: "Dedicated industrials & auto-component specialists", value: 45, suffix: "" }
+      { label: "Cost and org projects delivered worldwide", value: 1200, suffix: "+" },
+      { label: "Companies in our benchmarking database", value: 3500, suffix: "+" },
+      { label: "People & Organisation consultants in India", value: 220, suffix: "" },
+      { label: "Industrials and auto-component specialists", value: 45, suffix: "" }
     ],
     differentiators: [
       { title: "A live diagnostic tool", text: "Benchmarks your structure, cost and productivity and sizes the opportunity in weeks." },
@@ -137,8 +137,8 @@ Board wants to protect margin and still scale into new export markets without th
     cases: [
       {
         sector: "Global auto-component major",
-        challenge: "Nine management layers and a bloated corporate centre following three acquisitions.",
-        approach: "Full organisation redesign — delayering, span-of-control reset and corporate-centre reshaping.",
+        challenge: "Nine layers and a heavy corporate centre after three acquisitions.",
+        approach: "Cut layers, widened spans, resized the corporate centre.",
         impacts: [
           { value: "22%", label: "reduction in management layers" },
           { value: "₹340 Cr", label: "annual cost take-out" },
@@ -147,8 +147,8 @@ Board wants to protect margin and still scale into new export markets without th
       },
       {
         sector: "Diversified ₹9,000 Cr manufacturer",
-        challenge: "Five separate finance and HR back-offices with no common process or system.",
-        approach: "Designed and stood up a Global Business Services (GBS) centre with a single operating model.",
+        challenge: "Five separate finance and HR teams, no common system.",
+        approach: "Built one shared-services centre.",
         impacts: [
           { value: "31%", label: "support-function cost reduction" },
           { value: "5→1", label: "back-offices consolidated" },
@@ -157,8 +157,8 @@ Board wants to protect margin and still scale into new export markets without th
       },
       {
         sector: "Industrial pumps & motors group",
-        challenge: "Stagnant revenue per employee and rising contract-labour premium.",
-        approach: "Manpower productivity programme — workload modelling, shift redesign and Industry 4.0 pilots.",
+        challenge: "Flat output per person and rising contract-labour cost.",
+        approach: "Reworked workloads and shifts; piloted automation.",
         impacts: [
           { value: "+18%", label: "revenue per employee" },
           { value: "260 bps", label: "manpower cost as % of revenue" },
@@ -167,8 +167,8 @@ Board wants to protect margin and still scale into new export markets without th
       },
       {
         sector: "Precision-engineering exporter",
-        challenge: "24% engineering attrition eroding delivery and NPD velocity.",
-        approach: "Talent operating-model redesign, career architecture and targeted retention economics.",
+        challenge: "24% engineering attrition, hurting delivery.",
+        approach: "Redesigned the talent model, careers and pay.",
         impacts: [
           { value: "−9 pts", label: "attrition in 12 months" },
           { value: "34%", label: "faster role fill" },
@@ -177,15 +177,15 @@ Board wants to protect margin and still scale into new export markets without th
       }
     ],
     recognition: [
-      "Recognised leader in operations & organisation consulting by leading analyst firms",
-      "Sector coverage across auto, industrials, energy, consumer and infrastructure",
-      "Global methodology assets and benchmarking updated continuously"
+      "A recognised leader in operations and organisation consulting.",
+      "Work across auto, industrials, energy, consumer and infrastructure.",
+      "Benchmarks and methods, kept up to date."
     ],
     team: [
       { name: "Ananya Rao", role: "Partner — People & Organisation", exp: "22 yrs · Led 40+ org redesigns across industrials" },
       { name: "Vikram Menon", role: "Partner — Operations Transformation", exp: "24 yrs · Manpower productivity & GBS specialist" },
-      { name: "Sara Fischer", role: "Director — Benchmarking & Analytics", exp: "16 yrs · Owns the Compass benchmarking engine" },
-      { name: "Rahul Iyer", role: "Senior Manager — Delivery & PMO", exp: "13 yrs · Value assurance across 30+ programmes" }
+      { name: "Sara Fischer", role: "Director — Benchmarking & Analytics", exp: "16 yrs · Runs the Compass benchmarking" },
+      { name: "Rahul Iyer", role: "Senior Manager — Delivery & PMO", exp: "13 yrs · Value tracking on 30+ programmes" }
     ]
   },
 
@@ -284,13 +284,13 @@ Board wants to protect margin and still scale into new export markets without th
     phases: [
       {
         no: "01", name: "Mobilise", weeks: "Weeks 1–2", start: 0, span: 2, color: "var(--cat-4)",
-        activities: ["Confirm scope, hypotheses & value ambition", "Stand up PMO, governance & data room", "Deploy the Org Diagnostic Compass"],
+        activities: ["Confirm scope and targets", "Set up PMO, governance and data room", "Set up the Compass"],
         deliverable: "Mobilisation pack & baseline"
       },
       {
         no: "02", name: "Diagnose", weeks: "Weeks 3–8", start: 2, span: 6, color: "var(--cat-1)",
-        activities: ["Structure, spans & layers analysis", "Manpower cost & productivity benchmarking", "Talent, operating-model & digital assessment", "Quantify value at stake"],
-        deliverable: "Diagnostic & value-at-stake case"
+        activities: ["Structure, spans & layers analysis", "Manpower cost & productivity benchmarking", "Assess talent, operating model and digital", "Size the opportunity"],
+        deliverable: "Diagnostic and sized opportunity"
       },
       {
         no: "03", name: "Design", weeks: "Weeks 9–16", start: 8, span: 8, color: "var(--cat-2)",
@@ -300,7 +300,7 @@ Board wants to protect margin and still scale into new export markets without th
       {
         no: "04", name: "Plan & Mobilise value", weeks: "Weeks 17–20", start: 16, span: 4, color: "var(--cat-5)",
         activities: ["Implementation roadmap & sequencing", "Business case & value-capture plan", "Change, comms & capability plan", "Value-tracking handover"],
-        deliverable: "Roadmap, business case & value tracker"
+        deliverable: "Roadmap, business case and value tracker"
       }
     ],
     totalWeeks: 20,
@@ -315,12 +315,12 @@ Board wants to protect margin and still scale into new export markets without th
       { level: "Workstream teams", who: "Joint client–EY teams", cadence: "Twice weekly", role: "Analysis, design, implementation" }
     ],
     deliverables: [
-      "Live Org Diagnostic Compass with your data",
-      "Value-at-stake case, quantified and phased",
+      "The live Compass, with your data",
+      "The opportunity, sized and phased",
       "Target operating model & organisation design",
       "Span-and-layer and shared-services blueprint",
       "Implementation roadmap & business case",
-      "Value tracker and capability handover"
+      "Value tracker and handover"
     ]
   }
 };
